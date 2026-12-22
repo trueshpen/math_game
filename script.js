@@ -3490,7 +3490,7 @@ const CZ_IY = [
     ['iy119', 'čern_ havran', 'ý'],
     ['iy120', 'chud_ pán', 'ý'],
     ['iy121', 'tenk_ papír', 'ý'],
-    // From Leon's September test (the ones he got wrong: týden is here already, připravuje, tílko,
+    // From a school dictation (týden is here already, připravuje, tílko,
     // trenky) and the rest of its words; při- or pří- like připravuje
     ['iy122', 'škola v př_rodě', 'í'],
     ['iy123', 'př_pravuje si batoh', 'i'],
@@ -3593,7 +3593,7 @@ const CZ_UU = [
     ['uu74', 'mořská m_šle', 'u'],
     ['uu75', 'jdeme k dom_', 'u'],
     ['uu76', 'sedneme si ke stol_', 'u'],
-    // From Leon's September test (he wrote ú in strýcův and půjdu) and more -ův
+    // From a school dictation (strýcův, půjdu) and more -ův
     ['uu77', 'st_j rovně', 'ů'],
     ['uu78', '_dusat hlínu', 'u'],
     ['uu79', 'položit otázk_', 'u'],
@@ -3729,7 +3729,7 @@ const CZ_PAIRS = [
     ['pc111', 'lá_ka přes potok', 'v', 'lávek'],
     ['pc112', 'hou_ka s máslem', 's', 'housek'],
     ['pc113', 'malá mu_ka', 'š', 'mušek'],
-    // From Leon's September test (he wrote p in hřib, š in tužka, d in pohovka) - where there is
+    // From a school dictation (hřib, tužka, pohovka) - where there is
     // something to check: the consonant at the end of a word or before another consonant
     ['pc114', 'jedlý hři_', 'b', 'hřiby'],
     ['pc115', 'pohodlná poho_ka', 'v', 'pohovek'],
@@ -3778,7 +3778,7 @@ const CZ_BPVM = [
     ['bv32', 'tem_ modrá', 'ně', 'temný'],
     ['bv33', 'bydlí skrom_', 'ně', 'skromný'],
     ['bv34', 'tajem_ se usmál', 'ně', 'tajemný'],
-    // From Leon's September test (words he wrote whole)
+    // From a school dictation (whole words)
     ['bv35', 'buchty v troub_', 'ě'],
     ['bv36', 'hráb_ na zahradě', 'ě'],
     ['bv37', 'velký medv_d', 'ě'],
