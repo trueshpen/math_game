@@ -1,0 +1,11 @@
+{
+  "name": "math-game-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test game.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.60.0"
+  }
+}
