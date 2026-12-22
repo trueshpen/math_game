@@ -6,6 +6,6 @@
     "test": "node --test game.test.mjs"
   },
   "devDependencies": {
-    "playwright": "1.60.0"
+    "playwright": "1.66.1"
   }
 }
