@@ -9,9 +9,24 @@ permissions:
   contents: read
 
 jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+
   deploy:
+    needs: tests
     runs-on: ubuntu-latest
     steps:
+      # The server pulls whatever main holds at that moment. If main has moved on since
+      # this commit was tested, the newer run deploys it once its own tests have passed.
+      - name: Check that main is still the tested commit
+        id: main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          newest=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$newest" = "$GITHUB_SHA" ]; then echo 'tested=true' >> "$GITHUB_OUTPUT"
+          else echo "::notice::main is now $newest, leaving the deployment to its own run"; fi
+
       - name: Configure SSH
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
@@ -37,4 +52,5 @@ jobs:
       # The key is restricted on the server to /usr/local/sbin/deploy-gateway (profile math_game):
       # "deploy" runs git pull in /var/www/math.trueshpen.com and nothing else.
       - name: Deploy via SSH
+        if: steps.main.outputs.tested == 'true'
         run: ssh true-server3 deploy

@@ -66,7 +66,7 @@ A fun and educational learning game for kids. The start screen offers three part
 - The last page is remembered on the device (only the foreground tab), so opening the game without an address returns there; `#/` always opens the three parts
 
 ### Deployment
-- GitHub Actions auto-deploy to Server 3 on push to `main`
+- GitHub Actions run the tests (`tests/README.md`) on every pull request; a push to `main` is deployed to Server 3 only after they pass
 - Versioned asset URLs (`styles.css?v=…`, `script.js?v=…`) and a stale-page guard so returning visitors always load a matching page and script after a deploy
 - No flash on load — the page stays hidden until the script has set the language and the right page, showing only the opening part's colour in the meantime; it reveals anyway if the script fails or is missing (and immediately when JavaScript is off), and a page from the browser cache is swapped for the current one as soon as the script loads
 
@@ -81,6 +81,7 @@ kids_math_game/
 ├── index.html   # Main game
 ├── styles.css   # Styling
 ├── script.js    # Game logic
+├── tests/       # Browser tests, not needed to play
 └── README.md
 ```
 
