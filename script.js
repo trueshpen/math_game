@@ -1,5 +1,5 @@
 // Bump APP_VERSION together with the ?v= values in index.html whenever this file changes.
-const APP_VERSION = '2026-10-27.1';
+const APP_VERSION = '2026-12-23.1';
 
 // A page the browser cached from another version may still load this file (the
 // server keeps no old copies). The page asks for script.js?v=<its version>; if that
@@ -1189,7 +1189,6 @@ function recordPlaySession(starsEarned, correctCount, day) {
     let streak = lsGetInt(PROGRESS_KEYS.streakCurrent, 0);
     let best = lsGetInt(PROGRESS_KEYS.streakBest, 0);
     const last = lsGet(PROGRESS_KEYS.lastPlay);
-    let streakChanged = false;
     let newStreakStarted = false;
 
     if (!alreadyPlayed) {
@@ -1200,7 +1199,6 @@ function recordPlaySession(starsEarned, correctCount, day) {
             newStreakStarted = true;
         } else if (gap === 1) {
             streak += 1;
-            streakChanged = true;
         } else if (gap > 1) {
             streak = 1;
             newStreakStarted = true;
@@ -1236,7 +1234,6 @@ function recordPlaySession(starsEarned, correctCount, day) {
         totalCorrect,
         comebackApplied: comeback,
         starsEarned: effectiveStars,
-        streakChanged,
         newStreakStarted,
         firstPlayToday: forToday && !alreadyPlayed,
     };
@@ -1299,10 +1296,6 @@ function renderCalendar() {
 // ============================================================
 function isEndlessGame(game) {
     return ENDLESS_GAMES.includes(game);
-}
-
-function endlessKey(game) {
-    return `km_endless_${game}`;
 }
 
 function resultPercent(r) {
@@ -3883,11 +3876,6 @@ function czWhy(item, chosen) {
         return c === 'm' ? ['cz.why.meE', { mn: 'mn', s: 'mě' }] : ['cz.why.bpvE', { s: c + 'ě' }];
     }
     return ['cz.why.pair', { check: item.check, a }];
-}
-
-function czReason(item, chosen) {
-    const [key, vars] = czWhy(item, chosen);
-    return t(key, vars);
 }
 
 function czReasonNodes(item, chosen) {
