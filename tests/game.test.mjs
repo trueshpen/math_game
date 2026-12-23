@@ -137,7 +137,7 @@ test('every Czech word has one blank, its letter among the buttons and an explan
             currentLang = lang;
             for (const item of CZ_ITEMS) {
                 const letters = czOptions(item) || [];
-                const reason = czReason(item, letters.find(l => l !== item.answer));
+                const reason = czReasonNodes(item, letters.find(l => l !== item.answer)).map(n => n.textContent ?? n).join('');
                 if (item.text.split('_').length !== 2) found.push(`${item.id}: not one blank`);
                 if (!letters.includes(item.answer) || new Set(letters).size !== letters.length) found.push(`${item.id}: offers ${letters}`);
                 if (!reason || /[{}]|undefined/.test(reason) || reason.startsWith('cz.')) found.push(`${item.id} (${lang}): ${reason}`);
